@@ -14,6 +14,7 @@ tpg        = []
 dparser    = []
 antlr4     = ["antlr4-python3-runtime==4.13.0"]
 grammatica = []
+javascript = []
 dev        = ["pytest"]
 
 [tool.setuptools]
