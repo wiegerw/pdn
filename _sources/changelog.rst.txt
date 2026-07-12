@@ -2,6 +2,14 @@
 Changelog
 =========
 
+12 July 2026
+
+* Added a JavaScript reading and writing grammar
+  (``grammars/pdn_reading_javascript.pegjs``, ``grammars/pdn_writing_javascript.pegjs``),
+  written in Peggy/PEG.js syntax, together with a dependency-free
+  recursive-descent parser (``python/pdn_reading_javascript.js``) that
+  implements the same grammar for testing.
+
 29 June 2026
 
 * Renamed all grammar files in ``grammars/`` to follow a consistent

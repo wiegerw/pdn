@@ -39,7 +39,7 @@
 <p>This section contains concrete examples of PDN grammars.</p>
 <section id="dparser">
 <h2>DParser<a class="headerlink" href="#dparser" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="#id5" id="id1"><span>[DParser]</span></a> is a C parser generator.</p>
+<p><a class="reference internal" href="#id6" id="id1"><span>[DParser]</span></a> is a C parser generator.</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="_downloads/309215cf17f75ffd4ca22151237ee221/pdn_reading_dparser.g"><code class="xref download docutils literal notranslate"><span class="pre">pdn_reading_dparser.g</span></code></a> A fairly liberal reading grammar.</p></li>
 <li><p><a class="reference download internal" download="" href="_downloads/e207856d0a58e75ae62bae3ff2bb627a/pdn_writing_dparser.g"><code class="xref download docutils literal notranslate"><span class="pre">pdn_writing_dparser.g</span></code></a> A PDN 3.0 writing grammar.</p></li>
@@ -49,7 +49,7 @@
 </section>
 <section id="grammatica">
 <h2>Grammatica<a class="headerlink" href="#grammatica" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="#id6" id="id2"><span>[Grammatica]</span></a> is a java parser generator.</p>
+<p><a class="reference internal" href="#id7" id="id2"><span>[Grammatica]</span></a> is a java parser generator.</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="_downloads/41f69be0e3a210d9ef35e687eb799247/pdn_reading_grammatica.grammar"><code class="xref download docutils literal notranslate"><span class="pre">pdn_reading_grammatica.grammar</span></code></a> A fairly liberal reading grammar.</p></li>
 <li><p><a class="reference download internal" download="" href="_downloads/98cc9ec578d9111a50a18d3eed6550f8/pdn_writing_grammatica.grammar"><code class="xref download docutils literal notranslate"><span class="pre">pdn_writing_grammatica.grammar</span></code></a> A PDN 3.0 writing grammar.</p></li>
@@ -71,7 +71,7 @@
 </section>
 <section id="antlr4">
 <h2>ANTLR4<a class="headerlink" href="#antlr4" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="#id7" id="id4"><span>[ANTLR4]</span></a> is a parser generator supporting many target languages, including Python.</p>
+<p><a class="reference internal" href="#id8" id="id4"><span>[ANTLR4]</span></a> is a parser generator supporting many target languages, including Python.</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="_downloads/73277b0e873b50f5211b3cd4439e0d59/pdn_reading_antlr.g4"><code class="xref download docutils literal notranslate"><span class="pre">pdn_reading_antlr.g4</span></code></a> A fairly liberal reading grammar.</p></li>
 <li><p><a class="reference download internal" download="" href="_downloads/080e55cfb00497fc5cc54aeb59f4b124/pdn_writing_antlr.g4"><code class="xref download docutils literal notranslate"><span class="pre">pdn_writing_antlr.g4</span></code></a> A PDN 3.0 writing grammar.</p></li>
@@ -80,6 +80,28 @@
 <li><p>The ANTLR4 grammars use a semantic predicate on the <code class="docutils literal notranslate"><span class="pre">DRAW2</span></code> token to prevent
 the result <code class="docutils literal notranslate"><span class="pre">1-1</span></code> from being mis-tokenised when it appears as part of a numeric
 move such as <code class="docutils literal notranslate"><span class="pre">1-10</span></code>.</p></li>
+</ul>
+</section>
+<section id="javascript">
+<h2>JavaScript<a class="headerlink" href="#javascript" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="#peggy" id="id5"><span>[Peggy]</span></a> is a parser generator for JavaScript, the successor of PEG.js.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/6eeba4e47d2c11208f9bc38b214922f7/pdn_reading_javascript.pegjs"><code class="xref download docutils literal notranslate"><span class="pre">pdn_reading_javascript.pegjs</span></code></a> A fairly liberal reading grammar.</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/2cb4f54c008301ba9e6559beba500810/pdn_writing_javascript.pegjs"><code class="xref download docutils literal notranslate"><span class="pre">pdn_writing_javascript.pegjs</span></code></a> A PDN 3.0 writing grammar.</p></li>
+</ul>
+<ul class="simple">
+<li><p>The reading grammar is tested using <code class="docutils literal notranslate"><span class="pre">python/pdn_reading_javascript.js</span></code>, a
+hand-written recursive-descent parser that implements the same grammar
+directly in plain JavaScript. It has no runtime dependency beyond Node.js
+itself, so — unlike the other three parser generators — no install step is
+needed to run its tests.</p></li>
+<li><p>Peggy is scannerless: there is no separate tokenizing pass that commits to
+a token via maximal munch before the parser rules run. This flips the
+<code class="docutils literal notranslate"><span class="pre">DRAW2</span></code> subtlety around: instead of a lexer eating the leading digits of
+a move such as <code class="docutils literal notranslate"><span class="pre">1-10</span></code>, an unguarded move rule would happily read the
+literal text <code class="docutils literal notranslate"><span class="pre">1-1</span></code> as a move from square 1 to square 1, which is
+otherwise unreachable syntax. The grammar excludes that exact literal from
+the move rule so <code class="docutils literal notranslate"><span class="pre">1-1</span></code> is always read as the <code class="docutils literal notranslate"><span class="pre">DRAW2</span></code> result.</p></li>
 </ul>
 </section>
 <section id="test-files">
@@ -91,11 +113,11 @@ the grammars, organised into two subdirectories:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">games/fail/</span></code> — files that every parser must reject.</p></li>
 </ul>
 <div role="list" class="citation-list">
-<div class="citation" id="id5" role="doc-biblioentry">
+<div class="citation" id="id6" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">DParser</a><span class="fn-bracket">]</span></span>
 <p>DParser, a GLR parser generator written in C <a class="reference external" href="https://github.com/jplevyak/dparser">https://github.com/jplevyak/dparser</a></p>
 </div>
-<div class="citation" id="id6" role="doc-biblioentry">
+<div class="citation" id="id7" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">Grammatica</a><span class="fn-bracket">]</span></span>
 <p>Grammatica, an LL parser generator written in Java <a class="reference external" href="https://github.com/cederberg/grammatica">https://github.com/cederberg/grammatica</a></p>
 </div>
@@ -103,9 +125,13 @@ the grammars, organised into two subdirectories:</p>
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">TPG</a><span class="fn-bracket">]</span></span>
 <p>Toy Parser Generator, a parser written in Python <a class="reference external" href="https://codeberg.org/cdsoft/tpg">https://codeberg.org/cdsoft/tpg</a></p>
 </div>
-<div class="citation" id="id7" role="doc-biblioentry">
+<div class="citation" id="id8" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">ANTLR4</a><span class="fn-bracket">]</span></span>
 <p>ANTLR4, a parser generator supporting multiple target languages <a class="reference external" href="https://www.antlr.org/">https://www.antlr.org/</a></p>
+</div>
+<div class="citation" id="peggy" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">Peggy</a><span class="fn-bracket">]</span></span>
+<p>Peggy, a parser generator for JavaScript <a class="reference external" href="https://peggyjs.org/">https://peggyjs.org/</a></p>
 </div>
 </div>
 </section>
@@ -149,6 +175,7 @@ the grammars, organised into two subdirectories:</p>
 <li class="toctree-l2"><a class="reference internal" href="#grammatica">Grammatica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#toy-parser-generator">Toy Parser Generator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#antlr4">ANTLR4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#javascript">JavaScript</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#test-files">Test files</a></li>
 </ul>
 </li>
