@@ -52,40 +52,42 @@
       ctx.fillRect (x, y, size, size);
     }
 
-    function drawpiece(ctx, x, y, color)
+    // Pieces are drawn from the SVG path data in doc/diagrams/pieces/{w,b}{p,k}.svg (a
+    // 40x40 viewBox): a disc with a rim, and for a king a second rim and the
+    // top face raised by one rim height. The SVGs only come in white and
+    // black; for other colors, light pieces follow the white style (dark
+    // shading on the left, black outline) and dark pieces the black style
+    // (light shading on the right, light gray outline).
+    var PIECE_RIM_BOTTOM = new Path2D('M1.905 26.667c0 11.428 36.19 11.428 36.19 0V20H1.905z');
+    var PIECE_FACE       = new Path2D('M1.905 20c0 11.429 36.19 11.429 36.19 0S1.905 8.571 1.905 20z');
+    var KING_RIM_TOP     = new Path2D('M1.905 20c0 11.429 36.19 11.429 36.19 0v-6.667H1.905z');
+    var KING_FACE        = new Path2D('M1.905 13.333c0 11.429 36.19 11.429 36.19 0 0-11.428-36.19-11.428-36.19 0z');
+
+    function drawpiece(ctx, x, y, color, king)
     {
-      var dx = 14;
-      var cx = x + size / 2;
-      var cy = y + size / 2;
-      var rx = (size - dx) / 2;
-      var ry = rx * 0.55;
-      var rim = rx * 0.35;
-      var stroke = contrastColor(color) === '#fff' ? '#dfdfdf' : '#000';
+      var scale = size / 50;
+      var light = contrastColor(color) === '#000';
 
-      // rim: the visible curved front edge of the disc
-      ctx.beginPath();
-      ctx.moveTo(cx - rx, cy);
-      ctx.lineTo(cx - rx, cy + rim);
-      ctx.ellipse(cx, cy + rim, rx, ry, 0, Math.PI, 0, true);
-      ctx.lineTo(cx + rx, cy);
-      ctx.closePath();
-      var grad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy);
-      grad.addColorStop(0, shade(color, -0.45));
+      ctx.save();
+      ctx.translate(x + (size - 40 * scale) / 2, y + (size - 40 * scale) / 2);
+      ctx.scale(scale, scale);
+
+      var grad = ctx.createLinearGradient(1.619, 0, 38.381, 0);
+      grad.addColorStop(0, light ? shade(color, -0.5) : color);
       grad.addColorStop(0.5, color);
-      grad.addColorStop(1, color);
-      ctx.fillStyle = grad;
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 1;
-      ctx.fill();
-      ctx.stroke();
+      grad.addColorStop(1, light ? color : shade(color, 0.62));
 
-      // top face of the disc
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
-      ctx.fillStyle = color;
-      ctx.strokeStyle = stroke;
-      ctx.fill();
-      ctx.stroke();
+      ctx.strokeStyle = light ? '#000' : '#dfdfdf';
+      ctx.lineWidth = 0.571;
+
+      var parts = king ? [[PIECE_RIM_BOTTOM, grad], [KING_RIM_TOP, grad], [KING_FACE, color]]
+                       : [[PIECE_RIM_BOTTOM, grad], [PIECE_FACE, color]];
+      parts.forEach(function (part) {
+        ctx.fillStyle = part[1];
+        ctx.fill(part[0]);
+        ctx.stroke(part[0]);
+      });
+      ctx.restore();
     }
 
     function rc2f(r, c, maxr, maxc)
@@ -274,10 +276,11 @@
       ctx.stroke();
     }
 
-    // Renders an arbitrary FEN position (used by generate_images.py to
+    // Renders an arbitrary FEN position (used by doc/diagrams/generate_images.py to
     // produce documentation diagrams that aren't an initial position).
     // Only the numeric-squares subset of the FEN grammar in fen.rst is
-    // supported (no kings, no alpha squares) - that's all the diagrams need.
+    // supported (kings via a K prefix, e.g. W:WK47:B14; no alpha squares) -
+    // that's all the diagrams need.
     function numeric_square(r, c)
     {
       var left = notation_start === 0 || notation_start === 2;
@@ -303,21 +306,27 @@
       return map;
     }
 
+    // Returns a list of { square, king } objects.
     function parse_fen_squares(spec)
     {
       var squares = [];
       spec.slice(1).split(',').forEach(function (part) {
+        var king = part.charAt(0) === 'K';
+        if (king)
+        {
+          part = part.slice(1);
+        }
         if (part.indexOf('-') >= 0)
         {
           var range = part.split('-');
           for (var n = parseInt(range[0]); n <= parseInt(range[1]); n++)
           {
-            squares.push(n);
+            squares.push({ square: n, king: king });
           }
         }
         else if (part.length)
         {
-          squares.push(parseInt(part));
+          squares.push({ square: parseInt(part), king: king });
         }
       });
       return squares;
@@ -364,12 +373,12 @@
         }
       }
       position.W.forEach(function (f) {
-        var rc = squareMap[f];
-        if (rc) drawpiece(ctx, rc[1] * size, rc[0] * size, player_piece_color);
+        var rc = squareMap[f.square];
+        if (rc) drawpiece(ctx, rc[1] * size, rc[0] * size, player_piece_color, f.king);
       });
       position.B.forEach(function (f) {
-        var rc = squareMap[f];
-        if (rc) drawpiece(ctx, rc[1] * size, rc[0] * size, opponent_piece_color);
+        var rc = squareMap[f.square];
+        if (rc) drawpiece(ctx, rc[1] * size, rc[0] * size, opponent_piece_color, f.king);
       });
       for (var r2 = 0; r2 < rows; r2++)
       {

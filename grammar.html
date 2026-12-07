@@ -63,28 +63,28 @@ CaptureMove      : Square (CAPTURESEPARATOR Square)+
 Square           : ALPHASQUARE | NUMSQUARE
 
 // Tokens
-MOVENUMBER       : &quot;[0-9]+\.(\.\.)?&quot;
-MOVESEPARATOR    : &quot;-&quot;
-CAPTURESEPARATOR : &quot;x&quot;
-ALPHASQUARE      : &quot;[a-h][1-8]&quot;
-NUMSQUARE        : &quot;[1-9][0-9]?&quot;
-MOVESTRENGTH     : &quot;([\!\?]+)|(\([\!\?]+\))&quot;
-NAG              : &quot;\$[0-9]+&quot;
-LPAREN           : &quot;\(&quot;
-RPAREN           : &quot;\)&quot;
-LBRACKET         : &quot;\[&quot;
-RBRACKET         : &quot;\]&quot;
-ASTERISK         : &quot;\*&quot;
-SETUP            : &quot;\/[^\/]*\/&quot;
-STRING           : &quot;\&quot;([^\&quot;]|\\\&quot;)*\&quot;&quot;
-COMMENT          : &quot;\{[^}]*\}&quot;
-IDENTIFIER       : &quot;[A-Z][a-zA-Z0-9_]*&quot;
+MOVENUMBER       : "[0-9]+\.(\.\.)?"
+MOVESEPARATOR    : "-"
+CAPTURESEPARATOR : "x"
+ALPHASQUARE      : "[a-h][1-8]"
+NUMSQUARE        : "[1-9][0-9]?"
+MOVESTRENGTH     : "([\!\?]+)|(\([\!\?]+\))"
+NAG              : "\$[0-9]+"
+LPAREN           : "\("
+RPAREN           : "\)"
+LBRACKET         : "\["
+RBRACKET         : "\]"
+ASTERISK         : "\*"
+SETUP            : "\/[^\/]*\/"
+STRING           : "\"([^\"]|\\\")*\""
+COMMENT          : "\{[^}]*\}"
+IDENTIFIER       : "[A-Z][a-zA-Z0-9_]*"
 </pre></div>
 </div>
 <p>Besides the usual white space characters (spaces, tabs and line endings),
 also line comments starting with a <code class="docutils literal notranslate"><span class="pre">%</span></code>  are allowed. For example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">Board</span> <span class="n">game</span><span class="p">:</span> <span class="n">International</span> <span class="n">Draughts</span> <span class="mi">10</span><span class="n">x10</span>
-<span class="p">[</span><span class="n">Date</span> <span class="s2">&quot;2012.02.01&quot;</span><span class="p">]</span>
+<span class="p">[</span><span class="n">Date</span> <span class="s2">"2012.02.01"</span><span class="p">]</span>
 <span class="mf">1.</span> <span class="mi">32</span><span class="o">-</span><span class="mi">28</span> <span class="mi">19</span><span class="o">-</span><span class="mi">23</span>
 </pre></div>
 </div>
@@ -173,30 +173,30 @@ Result1          : WIN1 | DRAW1 | LOSS1
 Result2          : WIN2 | DRAW2 | LOSS2
 
 // Tokens
-WIN1             : &quot;1-0&quot;
-DRAW1            : &quot;1\/2-1\/2&quot;
-LOSS1            : &quot;0-1&quot;
-WIN2             : &quot;2-0&quot;
-DRAW2            : &quot;1-1&quot;
-LOSS2            : &quot;0-2&quot;
-DOUBLEFORFEIT    : &quot;0-0&quot;
-ELLIPSES         : &quot;\.\.\.&quot;
-MOVENUMBER       : &quot;[0-9]+\.(\.\.)?&quot;
-MOVESEPARATOR    : &quot;-&quot;
-CAPTURESEPARATOR : &quot;[x:]&quot;
-ALPHASQUARE      : &quot;[a-h][1-8]&quot;
-NUMSQUARE        : &quot;([1-9][0-9]?)|(0[1-9])&quot;
-MOVESTRENGTH     : &quot;([\!\?]+)|(\([\!\?]+\))&quot;
-NAG              : &quot;\$[0-9]+&quot;
-LPAREN           : &quot;\(&quot;
-RPAREN           : &quot;\)&quot;
-LBRACKET         : &quot;\[&quot;
-RBRACKET         : &quot;\]&quot;
-ASTERISK         : &quot;\*&quot;
-SETUP            : &quot;\/[^\/]*\/&quot;
-STRING           : &quot;\&quot;([^\&quot;]|\\\&quot;)*\&quot;&quot;
-COMMENT          : &quot;\{[^}]*\}&quot;
-IDENTIFIER       : &quot;[A-Z][a-zA-Z0-9_]*&quot;
+WIN1             : "1-0"
+DRAW1            : "1\/2-1\/2"
+LOSS1            : "0-1"
+WIN2             : "2-0"
+DRAW2            : "1-1"
+LOSS2            : "0-2"
+DOUBLEFORFEIT    : "0-0"
+ELLIPSES         : "\.\.\."
+MOVENUMBER       : "[0-9]+\.(\.\.)?"
+MOVESEPARATOR    : "-"
+CAPTURESEPARATOR : "[x:]"
+ALPHASQUARE      : "[a-h][1-8]"
+NUMSQUARE        : "([1-9][0-9]?)|(0[1-9])"
+MOVESTRENGTH     : "([\!\?]+)|(\([\!\?]+\))"
+NAG              : "\$[0-9]+"
+LPAREN           : "\("
+RPAREN           : "\)"
+LBRACKET         : "\["
+RBRACKET         : "\]"
+ASTERISK         : "\*"
+SETUP            : "\/[^\/]*\/"
+STRING           : "\"([^\"]|\\\")*\""
+COMMENT          : "\{[^}]*\}"
+IDENTIFIER       : "[A-Z][a-zA-Z0-9_]*"
 </pre></div>
 </div>
 <p>When reading PDN, one must take into account that captures can can contain the full capture sequence,
@@ -288,7 +288,7 @@ been added to the reading grammar by means of the <code class="docutils literal 
       &#169;2011 - 2026, Wieger Wesselink.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

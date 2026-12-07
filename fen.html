@@ -52,14 +52,14 @@ AlphaNumericSquares        : (COLON COLOR AlphaNumericSquareSequence)+
 AlphaNumericSquareSequence : KING? ALPHASQUARE (COMMA KING? ALPHASQUARE)*
 
 // Tokens
-COLOR                      : &quot;[WB?]&quot;
-KING                       : &quot;K&quot;
-ALPHASQUARE                : &quot;[a-h][1-8]&quot;
-NUMSQUARE                  : &quot;([1-9][0-9]*)|(0[1-9][0-9]*)|0&quot;
-HYPHEN                     : &quot;\-&quot;
-COMMA                      : &quot;\,&quot;
-COLON                      : &quot;\:&quot;
-DOT                        : &quot;\.&quot;
+COLOR                      : "[WB?]"
+KING                       : "K"
+ALPHASQUARE                : "[a-h][1-8]"
+NUMSQUARE                  : "([1-9][0-9]*)|(0[1-9][0-9]*)|0"
+HYPHEN                     : "\-"
+COMMA                      : "\,"
+COLON                      : "\:"
+DOT                        : "\."
 </pre></div>
 </div>
 <div class="admonition important">
@@ -81,9 +81,9 @@ DOT                        : &quot;\.&quot;
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">FEN</span> <span class="s2">&quot;B:W18,24,27,28,K10,K15:B12,16,20,K22,K25,K29&quot;</span><span class="p">]</span>
-<span class="p">[</span><span class="n">FEN</span> <span class="s2">&quot;B:W18,19,21,23,24,26,29,30,31,32:B1,2,3,4,6,7,9,10,11,12&quot;</span><span class="p">]</span>
-<span class="p">[</span><span class="n">FEN</span> <span class="s2">&quot;W:W31-50:B1-20&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">FEN</span> <span class="s2">"B:W18,24,27,28,K10,K15:B12,16,20,K22,K25,K29"</span><span class="p">]</span>
+<span class="p">[</span><span class="n">FEN</span> <span class="s2">"B:W18,19,21,23,24,26,29,30,31,32:B1,2,3,4,6,7,9,10,11,12"</span><span class="p">]</span>
+<span class="p">[</span><span class="n">FEN</span> <span class="s2">"W:W31-50:B1-20"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -165,7 +165,7 @@ players. It should therefore be extended to accept empty ranges of pieces.</p>
       &#169;2011 - 2026, Wieger Wesselink.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |
