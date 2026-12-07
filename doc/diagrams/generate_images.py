@@ -12,7 +12,7 @@ Requires: pip install playwright && playwright install chromium
 import pathlib
 from playwright.sync_api import sync_playwright
 
-DOC_DIR = pathlib.Path(__file__).parent
+DOC_DIR = pathlib.Path(__file__).resolve().parent.parent
 TOOL_URL = (DOC_DIR / "_static" / "gametype_tester.html").resolve().as_uri()
 
 # The pool-checkers color scheme: used for setup/diagram1/italian.
@@ -66,13 +66,14 @@ IMAGES = [
     # White (king) at 47 can fly-capture to 36 via two valid routes:
     #   47x38x24x13x36 capturing {42,29,19,31}, or
     #   47x38x20x9x36 capturing {42,29,14,31}
-    # (verified the diagonal geometry of both routes programmatically -
-    # see the session notes). Both 14 and 19 must be present so the
-    # position is genuinely ambiguous between the two routes.
+    # Both 14 and 19 must be present so the position is genuinely
+    # ambiguous between the two routes. The piece on 47 must be a king
+    # (the K in the FEN): the routes contain long jumps such as 38x24 and
+    # 13x36 that only a flying king can make.
     dict(
         filename="diagram1.png",
         tag="20,W,10,10,N2,0",
-        fen='W:W47:B14,19,29,31,42',
+        fen='W:WK47:B14,19,29,31,42',
         colors=DEFAULT_COLORS,
     ),
 ]
